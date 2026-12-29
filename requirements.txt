@@ -1,0 +1,6 @@
+langchain[mcp]==1.5.2
+langgraph==1.2.25
+langchain-openai==1.8.6
+elasticsearch==8.19.3
+httpx==0.29.0
+python-dotenv==1.2.4
