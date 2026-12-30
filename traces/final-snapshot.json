@@ -1,0 +1,151 @@
+{
+  "input": [],
+  "data": [
+    "data/courses/amlt-vae.md",
+    "data/courses/nlp-indexes.md",
+    "data/courses/nlp-react.md",
+    "data/courses/nlp-skills.md",
+    "data/courses/rl-atari.txt",
+    "data/courses/temporal-note.md",
+    "data/meetings/2026-11-12-seminar.txt",
+    "data/meetings/2026-11-26-status.md",
+    "data/meetings/demo-meeting.txt",
+    "data/meetings/mapping.md",
+    "data/projects/organizer/readme.md",
+    "data/projects/search/readme.md",
+    "data/unsorted/empty.txt",
+    "data/unsorted/mixed-note.md"
+  ],
+  "catalog": {
+    "documents": [
+      {
+        "document_id": "805dc567-6ed5-5372-9225-c850b096dfb3",
+        "original_path": "input/courses/amlt-vae.md",
+        "current_path": "data/courses/amlt-vae.md",
+        "title": "VAE в AMLT",
+        "category": "courses",
+        "content_hash": "2562c748f4fc226b7c07b515df312c36388426c5eb20190a44d6aab17c090fd4",
+        "indexing_status": "not_indexed"
+      },
+      {
+        "document_id": "5b9fa52a-f66f-5982-b9eb-4c03165587be",
+        "original_path": "input/courses/nlp-indexes.md",
+        "current_path": "data/courses/nlp-indexes.md",
+        "title": "Учебный индекс выдержек",
+        "category": "courses",
+        "content_hash": "2059da059512fd327306705779e54aa7bb9ee981b883082e9b239dc252d47ac1",
+        "indexing_status": "indexed"
+      },
+      {
+        "document_id": "e4ec1cbf-d6a3-592f-9a90-13c5b86c370b",
+        "original_path": "input/courses/nlp-react.md",
+        "current_path": "data/courses/nlp-react.md",
+        "title": "ReAct и готовый агент LangGraph",
+        "category": "courses",
+        "content_hash": "0b62ad51a84b9774f55ad68e11caff220e803ac11f26ff7f78867348f6b2fe5b",
+        "indexing_status": "indexed"
+      },
+      {
+        "document_id": "77d9e42b-602b-57c2-b241-b30bf0bd2b12",
+        "original_path": "input/courses/nlp-skills.md",
+        "current_path": "data/courses/nlp-skills.md",
+        "title": "Skills агента",
+        "category": "courses",
+        "content_hash": "8275604f66daba658652b62fea035a5011a20f66094896cf125f867125635049",
+        "indexing_status": "not_indexed"
+      },
+      {
+        "document_id": "65f81332-6c75-5d07-88a4-445c70a188c6",
+        "original_path": "input/courses/rl-atari.txt",
+        "current_path": "data/courses/rl-atari.txt",
+        "title": "Конспект RL: Atari и DQN",
+        "category": "courses",
+        "content_hash": "dd58c40ea4cb6a26a181084039e28e487e4fdc488ad6525fb9701dc4b6eaae4e",
+        "indexing_status": "not_indexed"
+      },
+      {
+        "document_id": "89699df7-4649-5e8b-806a-b41d9cb4d4d4",
+        "original_path": "input/meetings/2026-11-12-seminar.txt",
+        "current_path": "data/meetings/2026-11-12-seminar.txt",
+        "title": "Семинар 12 ноября 2026",
+        "category": "meetings",
+        "content_hash": "5dc2f8d1ae5eca981e62a722c17382be4fbacac752cd124fa79bfe50d449ce46",
+        "indexing_status": "not_indexed"
+      },
+      {
+        "document_id": "3386c9ad-0572-5f0e-bb62-2641ad57bfb9",
+        "original_path": "input/meetings/2026-11-26-status.md",
+        "current_path": "data/meetings/2026-11-26-status.md",
+        "title": "Статус 26 ноября 2026",
+        "category": "meetings",
+        "content_hash": "234f17edcb681b182c2ca7084d0ea295025fb0246b1a00cb22ad314f025e5ee9",
+        "indexing_status": "not_indexed"
+      },
+      {
+        "document_id": "9e3f5bd0-4fc7-5443-afca-aaddc25e1521",
+        "original_path": "input/projects/organizer/readme.md",
+        "current_path": "data/projects/organizer/readme.md",
+        "title": "Проект органайзера файлов",
+        "category": "projects",
+        "content_hash": "92e7e13b7172a952ce789a9c79755ff56367ace5d4fb84d532e96414eef321d1",
+        "indexing_status": "not_indexed"
+      },
+      {
+        "document_id": "ed87be2f-a574-5417-b27b-64c2ce7da022",
+        "original_path": "input/projects/search/readme.md",
+        "current_path": "data/projects/search/readme.md",
+        "title": "Проект поискового индекса",
+        "category": "projects",
+        "content_hash": "5500550532fc5c4a76f98e259d401830365af7aa7dd897db94d8736d6000a1dc",
+        "indexing_status": "not_indexed"
+      },
+      {
+        "document_id": "cceacb3e-b40e-53be-8570-145ea1604616",
+        "original_path": "input/projects/search/mapping.md",
+        "current_path": "data/meetings/mapping.md",
+        "title": "Поля выдержки",
+        "category": "meetings",
+        "content_hash": "ca5383a7b63eb301c6cc21de4c497ec0f9f7712c874a8ce7c1a15c66fcb9144c",
+        "indexing_status": "indexed"
+      },
+      {
+        "document_id": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "original_path": "input/inbox/empty.txt",
+        "current_path": "data/unsorted/empty.txt",
+        "title": "empty.txt",
+        "category": "unsorted",
+        "content_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "indexing_status": "not_indexed",
+        "note": "пустой файл, выдержки не создаются"
+      },
+      {
+        "document_id": "6b01b15e-bcf3-570f-8596-d8692293c286",
+        "original_path": "input/inbox/mixed-note.md",
+        "current_path": "data/unsorted/mixed-note.md",
+        "title": "Заметка без одной полки",
+        "category": "unsorted",
+        "content_hash": "1e82a944dff7d3fc40cab1379d8c2cff4ab5bd5db947f182d03d119ee5b0c1da",
+        "indexing_status": "not_indexed",
+        "note": "смешанная тема, по просьбе пользователя оставлена в unsorted"
+      },
+      {
+        "document_id": "f62790c5-3fe4-5d11-a9fa-d9a4a93cdf4e",
+        "original_path": "input/demo-meeting.txt",
+        "current_path": "data/meetings/demo-meeting.txt",
+        "title": "Короткая встреча про демонстрацию",
+        "category": "meetings",
+        "content_hash": "752e83750dbe7f5d848cda8721852f80667140ccd968d9b101ddbc7bcfda9fac",
+        "indexing_status": "not_indexed"
+      },
+      {
+        "document_id": "af15cce1-b76d-5cfa-8fdf-2e5fa5f401b4",
+        "original_path": "input/temporal-note.md",
+        "current_path": "data/courses/temporal-note.md",
+        "title": "Temporal для следующей лабораторной",
+        "category": "courses",
+        "content_hash": "a1dfe133030f6dfc0e5699365898f2b9b2a2c2da2481432e057d88166fca506a",
+        "indexing_status": "not_indexed"
+      }
+    ]
+  }
+}

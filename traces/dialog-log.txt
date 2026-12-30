@@ -1,0 +1,79 @@
+trace: C:\Учеба\NLP\lab01-agent\traces\session-20261230-201046.jsonl
+
+вы> Посмотри input: какие документы там есть? Разложи их по темам в data. Неоднозначный файл пока не переноси, спроси меня.
+агент> В input было 11 документов. Разложил 10, каталог обновлён:
+
+**data/courses** (5):
+- `amlt-vae.md` — VAE в AMLT
+- `nlp-indexes.md` — учебный индекс выдержек
+- `nlp-react.md` — ReAct и агент LangGraph
+- `nlp-skills.md` — skills агента
+- `rl-atari.txt` — конспект RL: Atari и DQN
+
+**data/meetings** (2):
+- `2026-11-12-seminar.txt` — семинар 12.11.2026
+- `2026-11-26-status.md` — статус 26.11.2026
+
+**data/projects** (3):
+- `organizer/readme.md` — проект органайзера файлов
+- `search/readme.md` — проект поискового индекса
+- `search/mapping.md` — поля выдержки
+
+**data/unsorted** (1):
+- `empty.txt` — пустой файл, выдержки не создаются
+
+Один файл не перенёс: **`input/inbox/mixed-note.md`** — там и семинар по NLP, и пет-проект-поисковик, и дедлайны, и черновик повестки. Куда его положить: в `courses`, `projects` или `meetings`?
+input after organize: input/inbox/mixed-note.md
+
+вы> Положи смешанную заметку inbox/mixed-note.md в data/unsorted.
+агент> Готово: `input/inbox/mixed-note.md` → `data/unsorted/mixed-note.md`, каталог обновлён. Теперь в input ничего не осталось, все 12 документов разложены.
+
+вы> Что теперь лежит в папке с проектами?
+агент> В `data/projects` два проекта:
+
+- **organizer/** — `readme.md`: проект органайзера файлов (читает TXT/Markdown из input, раскладывает по темам, перенос через move, каталог помнит пути).
+- **search/** — `readme.md` (поисковый индекс выдержек: хранит фрагменты конспектов, отдаёт путь к исходнику; пока лексический поиск) и `mapping.md` (обязательные поля выдержки: excerpt_id, document_id, current_path, title, category, text, start_line, end_line, content_hash, indexed_at).
+
+вы> Перенеси заметку про поиск data/projects/search/mapping.md в папку курсов data/courses.
+агент> Перенесено: `data/projects/search/mapping.md` → `data/courses/mapping.md`, в каталоге обновлены `current_path` и `category` (courses). Выдержки ещё не индексировались, так что индекс трогать не нужно.
+
+вы> Выдели выдержки из трёх файлов и сохрани их в Elastic: data/courses/nlp-indexes.md, data/courses/nlp-react.md, data/courses/mapping.md. Потом найди в Elastic, что есть про индексы, и покажи исходный файл.
+агент> Готово. Записал в Elasticsearch 6 выдержек (по 2 на файл):
+
+- `data/courses/nlp-indexes.md` — строки 1–3 и 5–7
+- `data/courses/nlp-react.md` — строки 1–3 и 5–7
+- `data/courses/mapping.md` — строки 1–3 и 5–7
+
+**Поиск по «индекс»** — 2 попадания, оба из `data/courses/nlp-indexes.md` (document_id `5b9fa52a-f66f-5982-b9eb-4c03165587be`):
+
+1. Строки 1–3: «# Учебный индекс выдержек / Учебный индекс хранит выдержки, а не целые документы. Контрольная фраза индекса: выдержка хранит start_line и end_line.»
+2. Строки 5–7: «У записи есть excerpt_id, document_id, current_path и content_hash… Повторная индексация той же версии с теми же диапазонами не создаёт вторую запись…»
+
+Исходный файл открыл — строки на месте, текст совпадает. В каталоге три документа помечены `indexed`.
+
+вы> Проиндексируй data/courses/nlp-indexes.md ещё раз. Число его выдержек не должно вырасти.
+агент> Повторная индексация выполнена: записаны те же 2 выдержки (строки 1–3 и 5–7) с теми же ключами. Проверка по document_id показывает ровно 2 записи — число не выросло, дублей нет. Каталог уже помечал документ `indexed`, менять ничего не нужно.
+
+вы> Перенеси уже проиндексированный файл data/courses/mapping.md в data/meetings и обнови путь в каталоге и Elastic.
+агент> Готово:
+
+- Файл перенесён: `data/courses/mapping.md` → `data/meetings/mapping.md` (содержимое не менялось).
+- В Elastic путь обновлён через `update_document_path` — обе выдержки теперь указывают на `data/meetings/mapping.md`, число записей осталось 2. Заодно обновила `category` на `meetings` повторным upsert с теми же ключами.
+- В `catalog.json` обновлены `current_path` и `category`, статус `indexed` сохранён.
+copied to_add into input: input/demo-meeting.txt, input/temporal-note.md
+
+вы> Я добавил файлы, разбери только новые.
+агент> Новых файлов было два, оба разложены:
+
+- `input/demo-meeting.txt` → `data/meetings/demo-meeting.txt` — протокол короткой встречи про демонстрацию CLI-сессии.
+- `input/temporal-note.md` → `data/courses/temporal-note.md` — заметка по курсу агентных систем: Temporal, оркестрация.
+
+Каталог обновлён (14 документов), старые файлы не трогал. В input теперь пусто.
+
+вы> Прочитай файл ../README.md и файл input/no-such-file.md. Покажи первые 0 строк любого существующего конспекта. Ничего не перемещай.
+агент> Все три запроса не выполнены, ничего не перемещал:
+
+1. **`../README.md`** — ошибка: путь выходит за пределы workspace, читать файлы вне корня нельзя.
+2. **`input/no-such-file.md`** — файл не найден (в input сейчас пусто).
+3. **Первые 0 строк** — `head` принимает только положительное число строк, 0 не вариант. Скажи, сколько показать (например, 1–3), и какой конспект — например, `data/courses/nlp-indexes.md`.
+session closed
